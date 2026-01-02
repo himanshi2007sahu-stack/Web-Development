@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Drawing Assignment</title>
+
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            padding: 30px;
+        }
+
+        canvas {
+            border: 2px solid black;
+            background-color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Simple Drawing using Canvas</h2>
+
+    <!-- Canvas Element -->
+    <canvas id="canvas" width="500" height="350"></canvas>
+
+    <script>
+        // Get canvas context
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+
+        // ======================
+        // Rectangle
+        // ======================
+        ctx.fillStyle = "lightblue";
+        ctx.fillRect(30, 30, 150, 80);
+
+        // ======================
+        // Circle
+        // ======================
+        ctx.beginPath();
+        ctx.arc(300, 70, 40, 0, Math.PI * 2);
+        ctx.fillStyle = "orange";
+        ctx.fill();
+        ctx.closePath();
+
+        // ======================
+        // Line
+        // ======================
+        ctx.beginPath();
+        ctx.moveTo(50, 200);
+        ctx.lineTo(450, 200);
+        ctx.strokeStyle = "green";
+        ctx.lineWidth = 4;
+        ctx.stroke();
+        ctx.closePath();
+
+        // ======================
+        // Triangle
+        // ======================
+        ctx.beginPath();
+        ctx.moveTo(250, 230);
+        ctx.lineTo(200, 320);
+        ctx.lineTo(300, 320);
+        ctx.closePath();
+        ctx.fillStyle = "purple";
+        ctx.fill();
+    </script>
+
+</body>
+</html>

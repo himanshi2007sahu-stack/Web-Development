@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Show Hide Elements using JavaScript</title>
+
+    <style>
+        /* ===== BASIC STYLING ===== */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            text-align: center;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        /* ===== BUTTON STYLING ===== */
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        /* ===== BOX STYLING ===== */
+        .box {
+            width: 300px;
+            margin: auto;
+            padding: 20px;
+            background-color: lightblue;
+            border-radius: 8px;
+            display: none; /* initially hidden */
+            transition: 0.4s ease;
+        }
+
+        /* ===== CLASS TO SHOW ELEMENT ===== */
+        .show {
+            display: block;
+        }
+
+        /* ===== TOGGLE EFFECT ===== */
+        .active {
+            background-color: #ff9800;
+            color: white;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Show / Hide HTML Elements</h1>
+
+    <!-- Button -->
+    <button id="toggleBtn" onclick="toggleBox()">Show Box</button>
+
+    <!-- Box -->
+    <div id="contentBox" class="box">
+        <p>This content is shown and hidden using JavaScript.</p>
+        <p>CSS classes are toggled dynamically.</p>
+    </div>
+
+    <script>
+        function toggleBox() {
+            const box = document.getElementById("contentBox");
+            const button = document.getElementById("toggleBtn");
+
+            // Toggle show class
+            box.classList.toggle("show");
+
+            // Toggle active class for styling
+            box.classList.toggle("active");
+
+            // Change button text
+            if (box.classList.contains("show")) {
+                button.innerText = "Hide Box";
+            } else {
+                button.innerText = "Show Box";
+            }
+        }
+    </script>
+
+</body>
+</html>

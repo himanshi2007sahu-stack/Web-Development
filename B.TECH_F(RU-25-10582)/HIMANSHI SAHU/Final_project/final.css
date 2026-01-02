@@ -1,0 +1,198 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  background: #000;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+/* 🌌 Space Background */
+.space {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at bottom, #020111, #000);
+  z-index: -3;
+}
+
+.stars, .stars2 {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background-repeat: repeat;
+  animation: moveStars 120s linear infinite;
+}
+
+.stars {
+  background-image: radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+                    radial-gradient(1px 1px at 100px 80px, #fff, transparent),
+                    radial-gradient(2px 2px at 200px 150px, #fff, transparent);
+}
+
+.stars2 {
+  background-image: radial-gradient(1px 1px at 50px 50px, #bbb, transparent),
+                    radial-gradient(2px 2px at 120px 200px, #fff, transparent);
+  animation-duration: 180s;
+}
+
+@keyframes moveStars {
+  from { transform: translateY(0); }
+  to { transform: translateY(-1000px); }
+}
+
+/* Nebula Glow */
+.nebula {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(138,43,226,0.4), transparent);
+  top: 20%;
+  left: 60%;
+  filter: blur(100px);
+}
+
+/* 🪐 Glass Card */
+.card {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(20px);
+  border-radius: 25px;
+  padding: 35px;
+  width: 390px;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(255,255,255,0.2);
+}
+
+.card h1 {
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+/* ⏳ Hourglass */
+.hourglass {
+  width: 80px;
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.glass {
+  width: 60px;
+  height: 70px;
+  border: 2px solid rgba(255,255,255,0.7);
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.neck {
+  width: 6px;
+  height: 12px;
+  background: rgba(255,255,255,0.7);
+}
+
+.sand {
+  position: absolute;
+  width: 100%;
+  background: linear-gradient(#ffd700, #ffae00);
+  transition: height 1s linear;
+}
+
+.sand-top {
+  bottom: 0;
+  height: 100%;
+}
+
+.sand-bottom {
+  bottom: 0;
+  height: 0%;
+}
+
+.sand::after {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 100%;
+  background: rgba(255,215,0,0.8);
+  left: 50%;
+  transform: translateX(-50%);
+  animation: sandFall 1.2s infinite linear;
+}
+
+@keyframes sandFall {
+  0% { opacity: 0.2; }
+  50% { opacity: 1; }
+  100% { opacity: 0.2; }
+}
+
+/* Input */
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  margin-bottom: 20px;
+}
+
+/* Timer Boxes */
+.timer {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.time-box {
+  width: 75px;
+  padding: 15px;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.15);
+  transition: 0.4s;
+}
+
+.time-box:hover {
+  transform: translateY(-8px) scale(1.1);
+  box-shadow: 0 0 25px #7a00ff;
+}
+
+.time-box span {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 26px;
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  justify-content: space-between;
+}
+
+button {
+  width: 48%;
+  padding: 12px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(45deg, #7a00ff, #00f2ff);
+  color: white;
+  font-weight: bold;
+  transition: 0.4s;
+}
+
+button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 20px #00f2ff;
+}
+
+#msg {
+  margin-top: 12px;
+  font-weight: bold;
+  color: #ffdcdc;
+}

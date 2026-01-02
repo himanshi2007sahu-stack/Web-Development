@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Astronomy Countdown Timer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="final.css">
+</head>
+<body>
+
+  <!-- 🌌 Space Background -->
+  <div class="space">
+    <div class="stars"></div>
+    <div class="stars2"></div>
+    <div class="nebula"></div>
+  </div>
+
+  <!-- 🪐 Main Card -->
+  <div class="card">
+
+    <h1>⏳ Cosmic Countdown</h1>
+
+    <!-- Hourglass -->
+    <div class="hourglass">
+      <div class="glass top">
+        <div class="sand sand-top"></div>
+      </div>
+      <div class="neck"></div>
+      <div class="glass bottom">
+        <div class="sand sand-bottom"></div>
+      </div>
+    </div>
+
+    <input type="datetime-local" id="datetime">
+
+    <div class="timer">
+      <div class="time-box"><span id="days">00</span><p>Days</p></div>
+      <div class="time-box"><span id="hours">00</span><p>Hours</p></div>
+      <div class="time-box"><span id="minutes">00</span><p>Minutes</p></div>
+      <div class="time-box"><span id="seconds">00</span><p>Seconds</p></div>
+    </div>
+
+    <div class="buttons">
+      <button onclick="start()">Start</button>
+      <button onclick="reset()">Reset</button>
+    </div>
+
+    <p id="msg"></p>
+
+  </div>
+
+  <script src="final.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM Manipulation Assignment</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            text-align: center;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        button {
+            padding: 10px 16px;
+            margin: 6px;
+            font-size: 15px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .container {
+            width: 350px;
+            margin: 20px auto;
+            padding: 15px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .item {
+            padding: 10px;
+            margin: 8px 0;
+            background-color: lightblue;
+            border-radius: 5px;
+        }
+
+        .highlight {
+            background-color: orange;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>DOM Create & Manipulate Elements</h1>
+
+    <div class="container" id="listContainer">
+        <h3>Items List</h3>
+    </div>
+
+    <button id="addItem">Add Item</button>
+    <button id="removeItem">Remove Last Item</button>
+    <button id="modifyItem">Modify First Item</button>
+
+    <script>
+        const container = document.getElementById("listContainer");
+        const addBtn = document.getElementById("addItem");
+        const removeBtn = document.getElementById("removeItem");
+        const modifyBtn = document.getElementById("modifyItem");
+
+        let count = 1;
+
+        // ===============================
+        // CREATE & APPEND ELEMENT
+        // ===============================
+        addBtn.addEventListener("click", function () {
+            const newDiv = document.createElement("div");
+            newDiv.className = "item";
+            newDiv.innerText = "Item " + count;
+
+            container.appendChild(newDiv);
+            count++;
+        });
+
+        // ===============================
+        // REMOVE LAST CHILD
+        // ===============================
+        removeBtn.addEventListener("click", function () {
+            const items = container.getElementsByClassName("item");
+
+            if (items.length > 0) {
+                items[items.length - 1].remove();
+                count--;
+            } else {
+                alert("No items to remove!");
+            }
+        });
+
+        // ===============================
+        // MODIFY FIRST CHILD
+        // ===============================
+        modifyBtn.addEventListener("click", function () {
+            const firstItem = container.querySelector(".item");
+
+            if (firstItem) {
+                firstItem.innerText = "Modified Item";
+                firstItem.classList.toggle("highlight");
+            } else {
+                alert("No items to modify!");
+            }
+        });
+    </script>
+
+</body>
+</html>
